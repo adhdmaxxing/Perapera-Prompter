@@ -1,0 +1,53 @@
+<!doctype html><meta charset="utf-8"><title>Perapera Prompter: logo candidates</title>
+<style>@font-face{font-family:Z;src:url(../../../app/src/main/res/font/zen_maru_gothic_black.ttf)}body{margin:32px;font:16px sans-serif;background:#fff;color:#1C1B17;width:1180px}
+.r{display:flex;gap:28px;align-items:center;margin:0 0 24px}.r b{width:150px;font-weight:500}svg{display:block;flex:none}.c{border-radius:50%}.q{border-radius:24%}
+.dk{background:#33414a;padding:14px;display:flex;gap:14px;align-items:center}</style>
+<body><script>
+const he='M28.5,63.5 C33.5,58 38.5,50.5 43,47.6 C46,45.7 49,46.7 52,49.8 C60,58.2 69,65.4 79.5,70.5';
+const pe=(c,w=10.5,rw=5.2)=>`<path d="${he}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/><circle cx="69" cy="43" r="6.6" fill="none" stroke="${c}" stroke-width="${rw}"/>`;
+const Y='#FFE14A',K='#1C1B17',bg=c=>`<rect width="108" height="108" fill="${c}"/>`;
+const marks={
+ 'A ink on yellow':bg(Y)+pe(K),
+ 'B yellow on black':bg('#000')+pe(Y),
+ 'C bubble':bg(Y)+`<path d="M54,27 C73,26 85,36 85,52 C85,68 72,77 55,77 C51,77 47,76.6 43.5,75.6 C39,80 34,82.5 28,83 C31,79 32.5,75.5 32.5,71 C26,66.5 23,60 23,52 C23,36 36,27.5 54,27 Z" fill="#fff" stroke="${K}" stroke-width="5" stroke-linejoin="round"/><g transform="translate(54 53) scale(.72) translate(-54 -56)">${pe(K)}</g>`,
+ 'D eyeline + ぺ':bg('#000')+`<path d="M23,47 L23,63 L36,55 Z" fill="${Y}" stroke="${Y}" stroke-width="2" stroke-linejoin="round"/><g transform="translate(63 55) scale(.78) translate(-54 -56)">${pe('#fff')}</g>`,
+ 'E highlighter':bg('#fff')+`<path d="M22,60 L84,56.5 L87,74 L24.5,78 Z" fill="${Y}"/>`+pe(K),
+ 'F ring is the light':bg(K)+`<path d="${he}" fill="none" stroke="#fff" stroke-width="10.5" stroke-linecap="round"/><circle cx="69" cy="43" r="8" fill="${Y}"/>`,
+};
+// Round 2: a bare ぺ reads as a photo icon (mountain and sun); the bubble says speech.
+const bub='M54.5,29 C71,28.4 81.5,37 81.5,51 C81.5,65 70.5,73.2 55,73.2 C51.4,73.2 48,72.8 44.9,72 C41,76 36.6,78.4 31.6,79 C34,75.6 35.4,72 35.3,67.8 C29.6,63.8 26.6,58 26.6,51 C26.6,37.4 37.5,29.6 54.5,29 Z';
+const inb=(c,k=.68)=>`<g transform="translate(54 51) scale(${k}) translate(-54 -56.2)">${pe(c,11.5,5.6)}</g>`;
+const kana=(x,y,t,c,z)=>`<text x="${x}" y="${y}" font-family="Z" font-weight="900" font-size="${z}" fill="${c}" text-anchor="middle">${t}</text>`;
+Object.assign(marks,{
+ 'G ink bubble':bg(Y)+`<path d="${bub}" fill="${K}"/>`+inb(Y),
+ 'H white on ink bubble':bg(Y)+`<path d="${bub}" fill="${K}"/>`+inb('#fff'),
+ 'I yellow bubble on black':bg(K)+`<path d="${bub}" fill="${Y}"/>`+inb(K),
+ 'J four kana':bg(Y)+kana(42.5,52,'ぺ',K,25)+kana(66,52,'ら',K,25)+kana(42.5,75,'ぺ',K,25)+kana(66,75,'ら',K,25),
+ 'K bubble, ぺら':bg(Y)+`<path d="${bub}" fill="${K}"/>`+kana(43.5,59.5,'ぺ',Y,23)+kana(65,59.5,'ら',Y,23),
+});
+// Round 3: G, H and K are KakaoTalk's icon. J is two lines of script, so it can behave like the prompter.
+const four=(a,b,z=28.5)=>kana(41.2,51.4,'ぺ',a,z)+kana(67.2,51.4,'ら',a,z)+kana(41.2,78,'ぺ',b,z)+kana(67.2,78,'ら',b,z);
+Object.assign(marks,{
+ 'L ink, bigger':bg(Y)+four(K,K),
+ 'M read line dim':bg('#000')+four('#6A6A6A',Y),
+ 'N read, then white':bg('#000')+four(Y,'#fff'),
+ 'O on yellow, read line faded':bg(Y)+four('#B9A235',K),
+ 'P split ground':bg(Y)+`<rect y="54" width="108" height="54" fill="${K}"/>`+four(K,Y,27),
+});
+// Round 4: no kana. A face whose open mouth is the eyeline triangle, and marks from the Latin name.
+const tri=(c,sw=7)=>`<path d="M41,56.5 C49,57.8 59,57.8 67,56.3 C65,64 60.5,70.5 54.3,74.5 C48,70.6 43.2,64.2 41,56.5 Z" fill="${c}" stroke="${c}" stroke-width="${sw}" stroke-linejoin="round"/>`;
+const eyes=(c,y=42)=>`<ellipse cx="41.5" cy="${y}" rx="4.4" ry="6" fill="${c}"/><ellipse cx="66.5" cy="${y-.4}" rx="4.4" ry="6" fill="${c}"/>`;
+const ln=(d,c,w)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+const L=(x,y,t,c,z)=>kana(x,y,t,c,z);
+const play=c=>`<path d="M36,39 L36,69 L59,54 Z" fill="${c}" stroke="${c}" stroke-width="7" stroke-linejoin="round"/>`;
+Object.assign(marks,{
+ 'Q face, triangle mouth':bg(Y)+eyes(K)+tri(K),
+ 'R face, script in the mouth':bg(Y)+eyes(K,39)+`<path d="M34,53 C46,54.6 62,54.6 74,52.8 C73,69 65.5,78 54,78 C42.5,78 35,69.5 34,53 Z" fill="${K}" stroke="${K}" stroke-width="5" stroke-linejoin="round"/>`+ln('M43,61 L65,60.6','#fff',4.6)+ln('M46.5,69.4 L58,69.2','#fff',4.6),
+ 'S the eyeline talks':bg(Y)+play(K)+ln('M69,39.5 L77,34',K,6)+ln('M71.5,54 L81,54',K,6)+ln('M69,68.5 L77,74',K,6),
+ 'T p talks':bg(Y)+L(47,67,'p',K,62)+ln('M69,39.5 L76,34',K,6)+ln('M71.5,52.5 L80.5,52.5',K,6)+ln('M69,65.5 L76,71',K,6),
+ 'U pera pera':bg('#000')+L(54,51,'pera','#6A6A6A',25)+L(54,73,'pera',Y,25),
+ 'V p, highlighted':bg('#fff')+`<path d="M27,47 L80,43.5 L82,63 L28.5,66.5 Z" fill="${Y}"/>`+L(54,68,'p',K,64),
+});
+const s=(m,z,k)=>`<svg class="${k}" width="${z}" height="${z}" viewBox="18 18 72 72">${m}</svg>`;
+for(const[n,m]of Object.entries(marks))document.body.insertAdjacentHTML('beforeend',`<div class="r"><b>${n}</b>${s(m,170,'q')}${s(m,170,'c')}${s(m,96,'q')}<div class="dk">${s(m,56,'c')}${s(m,40,'c')}${s(m,24,'c')}</div></div>`);
+if(location.hash)[...document.querySelectorAll('.r')].forEach((e,i)=>i<+location.hash.slice(1)&&e.remove());</script>

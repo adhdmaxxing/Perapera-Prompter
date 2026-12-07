@@ -330,7 +330,7 @@ private fun WelcomeStep(onSkip: () -> Unit) {
                         .align(Alignment.BottomStart)
                         .padding(start = Spacing.screen, bottom = 34.dp),
                 ) {
-                    Text("perapera", style = MaterialTheme.typography.displayLarge, color = c.onHi)
+                    Text("perapera\nprompter", style = MaterialTheme.typography.displayLarge, color = c.onHi)
                     Text(
                         "ぺらぺら",
                         style = MaterialTheme.typography.titleMedium.copy(letterSpacing = 0.2.em),

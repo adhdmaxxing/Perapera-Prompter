@@ -19,5 +19,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Teleprompter"
+rootProject.name = "PeraperaPrompter"
 include(":app")

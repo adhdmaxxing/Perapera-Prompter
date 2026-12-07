@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Perapera</string>
+    <string name="app_name">Perapera Prompter</string>
+    <!-- Under the launcher icon, where the full name is cut to "Perapera Pro…". -->
+    <string name="launcher_name">Perapera</string>
 </resources>

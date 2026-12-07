@@ -14,3 +14,5 @@ traces/
 # Locally built release APKs (published through GitHub Releases).
 teleprompter-v*.apk
 teleprompter-v*.apk.sha256
+perapera-prompter-v*.apk
+perapera-prompter-v*.apk.sha256

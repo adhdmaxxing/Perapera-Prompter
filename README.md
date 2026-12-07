@@ -1,100 +1,78 @@
-<p align="center">
-  <img src="assets/branding/logo.svg" width="112" alt="Teleprompter logo">
-</p>
+<img src="docs/images/banner.png" alt="Perapera Prompter">
 
-# Teleprompter
+# Perapera Prompter
 
-A voice-following teleprompter for Android. The prompter adapts to the speaker, not the
-other way around: it listens while you read, scrolls at your pace, freezes when you
-improvise, and catches up when you return to the script — including when you jump back to
-redo a line. All speech processing happens on-device and audio never leaves the phone.
+A teleprompter for Android that follows your voice. Read out loud and the text keeps up.
+It waits while you improvise, catches up when you return to the script, and goes back with
+you when you redo a line.
 
-Scripts are written in Obsidian (or any Markdown folder) and read straight from the synced
-vault. There is no editor in the app — the phone is the prompter.
+Speech recognition runs on the phone, so your audio never leaves it. There is no account.
+ぺらぺら (*perapera*) is Japanese for speaking fluently.
 
-## Features
+<img src="docs/images/screens.png" alt="The script library, a script being read, the paused controls and the language choice">
 
-Voice following
+## Following your voice
 
-- On-device streaming speech recognition (sherpa-onnx zipformer), fully offline
-- Fuzzy script matching that tolerates misread words, words the microphone missed, and
-  recognition errors — built for a phone sitting meters away on a camera rig
-- Freezes when you go off script, rejoins when you come back, anywhere in the script
-- Retakes: jump back and redo a line, the prompter follows
-- English and French, with diacritic- and elision-aware matching (j'ai, l'école) and
-  spoken-number matching (80 matches "quatre-vingts")
-- Script language auto-detected per file, overridable with frontmatter
-- Start on voice: the scroll starts the moment you start reading
-- Live reading-speed estimate drives the scroll and the remaining-time display
+- Works in English and French, offline once the speech model is downloaded.
+- Copes with misread words and with words the microphone missed. It was built for a phone
+  sitting a few meters away on a camera rig.
+- Understands numbers as you say them: 80 matches "quatre-vingts".
+- Detects each script's language. You can also set it in the script.
+- Can start scrolling when you start reading.
+- Goes back one screen when you say "Go back, go back" or "Command rewind" (in French,
+  "Retour retour" or "Commande recul"), even while paused.
 
-Scripts from Obsidian
+Timed scrolling at a fixed speed is there too, and needs no model.
 
-- Pick a vault folder; its Markdown files become the script library
-- Headings become section markers; `%%comments%%` and `[bracketed]` text render as dimmed
-  stage directions and are never matched against speech
-- Per-script frontmatter settings: `lang`, `wpm`, `font-scale`, `mirror`
+## Your scripts
 
-Prompting
+Write in the app, paste, share text from another app, or import a .txt, .md or .docx file.
+Google Docs work if you send a copy as .docx.
 
-- Classic timed scrolling (WPM-based) as fallback and manual mode
-- Eyeline marker with follow-state feedback: following, holding on improv, lost
-- Mirror mode (horizontal and vertical) for beam-splitter rigs
-- Adjustable reading frame: drag the edges to inset the text until it fits a prompter glass
-  smaller than the phone screen — margins are remembered per orientation
-- One-press portrait/landscape flip that overrides the system rotation lock, and rotating
-  mid-session never restarts the take
-- Pinch to resize text, immersive fullscreen, keep-screen-on
+You can also point the app at a folder of Markdown files, such as an Obsidian vault synced to
+the phone. Headings become sections. `%%comments%%`, `[bracketed text]` and cues like
+`(pause)` show up dimmed, and the prompter never waits for you to say them. Each file can set
+its own `lang`, `wpm`, `font-scale` and `mirror` in the frontmatter.
 
-Hands-free control
+## On the rig
 
-- During voice following, say **“Go back, go back”** or **“Command rewind”** (English),
-  **“Retour retour”** or **“Commande recul”** (French) to go back one screen, then resume
-  reading. Works while paused too.
-- Bluetooth remotes, page-turner clickers, foot pedals and keyboards (HID)
-- Volume keys, double-tap and long-press are all mappable to prompter actions
-- In follow mode the jump keys re-anchor by paragraph: retake or skip ahead without
-  touching the phone
-- Session summary on exit: delivery time, measured words per minute, per-section times,
-  improv and retake counts
-
-## Requirements
-
-- Android 10 or newer, arm64
-- A speech model, downloaded inside the app (English about 46 MB, French about 130 MB,
-  fetched from Hugging Face on first use)
+- Mirrors horizontally or vertically for beam-splitter glass.
+- The reading area shrinks to fit a glass smaller than the phone. Drag its edges; portrait and
+  landscape each keep their own frame.
+- Rotates with one tap, even with the system rotation lock on, without restarting the take.
+- Bluetooth remotes, page turners, foot pedals and keyboards work. You choose what their keys,
+  the volume buttons, double-tap and long-press do.
+- After a take, you see how long it ran, your words per minute, the time per section, and how
+  often you improvised or went back.
 
 ## Install
 
-Download the APK from [Releases](../../releases), or build it yourself with JDK 17 and the
-Android SDK (platform 36):
+Download the APK from [Releases](https://github.com/adhdmaxxing/Perapera-Prompter/releases/latest).
+You need Android 10 or newer on an arm64 phone. The first time you open it, the app asks which
+language you record in and downloads that speech model (71 MB each).
+
+Perapera Prompter used to be called Teleprompter. New versions install over the old app and
+keep your scripts and settings.
+
+## Build
+
+You need JDK 17 and the Android SDK (platform 36).
 
 ```
-./gradlew assembleRelease
+./gradlew :app:testDebugUnitTest :app:assembleRelease
 ```
 
-The APK lands in `app/build/outputs/apk/release/`.
+The APK lands in `app/build/outputs/apk/release/`. The code that matches speech to the script
+is in `app/src/main/java/dev/metzook/teleprompter/follow/`. It is plain Kotlin with no Android
+imports, tested by replaying recorded sessions.
 
-## Quick start
-
-1. Open the app and pick your vault (or any folder containing `.md` files).
-2. In Settings, download a speech model.
-3. Open a script, enable "Follow voice" in the controls panel, press play, and read.
-
-## Status and roadmap
-
-Personal tool, actively developed. [SPEC.md](SPEC.md) is the full specification and
-roadmap. Everything listed above works today. Next up:
-
-- Distance-adaptive text size: set the font size from how far you stand, with a voice
-  calibration step during the pre-roll
-- Appearance profiles (studio rig, handheld, desk)
-- Marker log export: freeze/retake timestamps to line up with camera footage in the edit
-- Media-key (AVRCP) remote support
-- Rehearsal mode with per-section timing history and stumble hotspots
+[SPEC.md](SPEC.md) covers the design, the decisions and the roadmap.
+[Issues](https://github.com/adhdmaxxing/Perapera-Prompter/issues) are welcome.
 
 ## License
 
-[MIT](LICENSE). On-device speech recognition by
-[sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) (Apache-2.0), whose Android bindings
-and runtime libraries are vendored in this repository; speech models are downloaded at
-runtime and keep their own licenses.
+[MIT](LICENSE). Speech recognition is [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx)
+(Apache-2.0), whose Android bindings and libraries are included in this repository. The speech
+models are downloaded from Hugging Face and keep their own licenses. The fonts are Zen Maru
+Gothic and Atkinson Hyperlegible Next (SIL OFL). See
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

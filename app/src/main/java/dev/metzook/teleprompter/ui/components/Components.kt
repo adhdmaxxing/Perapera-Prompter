@@ -66,7 +66,7 @@ private val PanelShape = RoundedCornerShape(22.dp)
 /** The name, set as a wordmark. */
 @Composable
 fun Wordmark(modifier: Modifier = Modifier, style: TextStyle = MaterialTheme.typography.headlineSmall) {
-    Text("perapera", style = style, color = Marker.colors.fg, modifier = modifier)
+    Text("perapera prompter", style = style, color = Marker.colors.fg, modifier = modifier)
 }
 
 /** Step position as a row of dashes; the steps done so far are inked. */

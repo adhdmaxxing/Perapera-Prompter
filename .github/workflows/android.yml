@@ -2,7 +2,7 @@ name: Android
 
 # Every push and PR: run the unit tests and build the release APK.
 # Push to main with a versionName that has no release yet: publish that
-# release (tag v<versionName>, teleprompter-v<versionName>.apk + SHA-256).
+# release (tag v<versionName>, perapera-prompter-v<versionName>.apk + SHA-256).
 on:
   push:
     branches: ["**"]
@@ -46,7 +46,7 @@ jobs:
         id: apk
         run: |
           V=$(sed -n 's/^ *versionName = "\(.*\)"/\1/p' app/build.gradle.kts)
-          APK="teleprompter-v$V.apk"
+          APK="perapera-prompter-v$V.apk"
           cp app/build/outputs/apk/release/app-release.apk "$APK"
           sha256sum "$APK" | tee "$APK.sha256"
           echo "version=$V" >> "$GITHUB_OUTPUT"

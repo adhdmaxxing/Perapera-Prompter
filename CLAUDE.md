@@ -1,4 +1,4 @@
-# Teleprompter — working agreements
+# Perapera Prompter — working agreements
 
 SPEC.md is the source of truth for product decisions and milestone history; update it as
 decisions are made. `CLAUDE.md` is for *how we work*, not what we build.
