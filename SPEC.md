@@ -711,7 +711,7 @@ tests. Checked on the emulator; Google Docs via the Drive app not yet checked on
 **M5 slice 13 — Perapera Prompter** (v0.10.2, 2026-12-07, §5.5). Full name in the app, new logo
 and launcher icon (with a themed layer), new README with a banner and screenshots
 (`tools/readme/render.sh`; the captures are also the Play listing's, in `fastlane/`). Release APKs
-are now `perapera-prompter-v<version>.apk`. The repository moves from Teleprompter to
+are now `perapera-prompter-v<version>.apk`. The repository is
 adhdmaxxing/Perapera-Prompter. Checked on the emulator.
 **To do — next feature: distance→size calculator** (§6.1 rungs 1–2, noted 2026-07-27). Then:
 appearance profiles, marker-log file export, MediaSession for AVRCP remotes, rehearsal mode.
